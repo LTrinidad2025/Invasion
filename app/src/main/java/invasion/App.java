@@ -170,6 +170,7 @@ public class App {
                             scoutSqr = null;
                             System.out.println();
                         }
+                        //Each player chooses the action they want to proceed with
                         System.out.println("Select an option:\n1. Relocate troops\n2. Attack\n3. Scout square\n4. Deselect Square");
                         input = scan.nextLine();
                         while(!isNum(input) || Integer.parseInt(input) > 3 || Integer.parseInt(input) < 1){
@@ -179,6 +180,7 @@ public class App {
                         choice = Integer.parseInt(input);
                         switch(choice){
                             case 1: 
+                                //This lets them move units between squares in their own territory.
                                 System.out.println("Strength: " + selSqr.num + " units");
                                 Square newSqr = null;
                                 double amount;
@@ -202,6 +204,7 @@ public class App {
                                 cont = game.moveForces(selSqr, newSqr.x, newSqr.y, amount, i);
                                 break;
                             case 2:
+                                //This lets them attack other squares.
                                 boolean canBreak = false;
                                 while(!canBreak){
                                     System.out.println("Which square to attack? 0 to go back.");
@@ -224,14 +227,17 @@ public class App {
                                 }
                                 break;
                             case 3:
+                                //This lets them scout any square on the board.
                                 scoutSqr = insertCoords(game, "Type in coordinates to scout.", game.getLength(), game.getHeight());
                                 cont = scoutSqr != null;
                                 break;
                             case 4: cont = true; selSqr = null; break;
+                                //This lets them deselect the square
                         }
                     }
                 }
             }
+            //If there is only one player remaining, the final scores are shown.
             Player winner = game.getWinner();
             clearScreen();
             game.printBoard();
